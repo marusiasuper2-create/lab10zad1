@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мой список дел</title>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      max-width: 300px;
+      margin: 20px auto;
+    }
+    li {
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #BFA76F;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #A67C00;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="page-title">Список дел</h1>
+
+  <ul id="todo-list">
+    <li>Выучить ИСИТ</li>
+    <li>Выспатьсч</li>
+    <li>Поесть</li>
+    <li>Досдать лабы</li>
+  </ul>
+  <button id="action-btn">Выполнить действия</button>
+  <script>
+    $(document).ready(function() {
+      $("#action-btn").click(function() {
+        $("#page-title").text("Обновлённый список дел");
+
+        $("#todo-list li:odd").css("background-color", "lightgray"); 
+        $("#todo-list li:even").css("background-color", "white");    
+        $("#todo-list").append("<li>Изучить jQuery</li>");
+      });
+    });
+  </script>
+</body>
+</html>
